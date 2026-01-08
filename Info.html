@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="Student web portfolio created by Creative Six">
+<meta name="keywords" content="student portfolio, web design, HTML CSS project">
+<title>Creative Six</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Garamond;
+    background:#d2cfcf;
+}
+
+/* HEADER */
+header{
+    background:#2b2a2a;
+    color:white;
+    padding:15px 20px;
+    display:flex;
+    align-items:center;
+}
+
+.menu-icon{
+    font-size:28px;
+    cursor:pointer;
+}
+
+.logo{
+    flex:1;
+    text-align:center;
+    font-size:26px;
+    font-weight:bold;
+}
+
+/* MENU */
+.menu{
+    position:absolute;
+    top:65px;
+    left:15px;
+    background:#3c3939;
+    border-radius:10px;
+    display:none;
+    flex-direction:column;
+    width:180px;
+}
+
+.menu a{
+    color:white;
+    padding:15px;
+    text-decoration:none;
+}
+
+.menu a:hover{
+    background:#d74363;
+}
+
+/* SECTIONS */
+section{
+    padding:60px 30px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+/* HIDE MEMBERS BY DEFAULT */
+#members{
+    display:none;
+}
+
+/* MEMBERS */
+.members{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.card{
+    background:#3c3939;
+    width:220px;
+    padding:20px;
+    text-align:center;
+    border-radius:15px;
+    color:white;
+    cursor:pointer;
+    animation:fadeUp 0.8s ease;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.card img{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    margin-bottom:10px;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    width:90%;
+    max-width:350px;
+    text-align:center;
+}
+
+.close{
+    float:right;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* PROJECTS */
+.projects{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.project{
+    background:white;
+    padding:20px;
+    width:250px;
+    border-radius:10px;
+}
+
+/* CONTACT */
+form{
+    max-width:400px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input, textarea, button{
+    padding:10px;
+}
+
+/* FOOTER */
+footer{
+    background:#141414;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    .members{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    <div class="logo">Creative Six</div>
+</header>
+
+<div class="menu" id="menu">
+    <a href="#about" onclick="toggleMenu()">About</a>
+    <a href="javascript:void(0)" onclick="showMembers()">Members</a>
+    <a href="#projects" onclick="toggleMenu()">Projects</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<section id="about">
+<h>About the Team</h2>
+<p style="text-align:center;max-width:700px;margin:auto;">
+We are Creative Six, a group of students passionate about creating simple and functional websites.
+</p>
+</section>
+
+<section id="members">
+<h2>Team Members</h2>
+
+<div class="members">
+
+<div class="card" onclick="openModal('Junessa Mae Suello','Front-End Developer','HTML, CSS, JS','Designs and builds website layouts.')">
+<img src="jm.jpg">
+<h3>Junessa Mae Suello</h3>
+</div>
+
+<div class="card" onclick="openModal('Elsa Esperos','UI Designer','Design & Layout','Creates clean and user-friendly designs.')">
+<img src="elsa.jpg">
+<h3>Elsa Esperos</h3>
+</div>
+
+<div class="card" onclick="openModal('Emmalou Grace Reyes','Back-End Support','Logic & Testing','Supports functionality and testing.')">
+<img src="emmalou.jpg">
+<h3>Emmalou Grace Reyes</h3>
+</div>
+
+<div class="card" onclick="openModal('Diana Binghay','Researcher','Planning & Research','Handles documentation and research.')">
+<img src="diana.jpg">
+<h3>Diana Binghay</h3>
+</div>
+
+<div class="card" onclick="openModal('Defnae Sulo','Content Creator','Writing','Creates website content and ideas.')">
+<img src="def.jpg">
+<h3>Defnae Sulo</h3>
+</div>
+
+<div class="card" onclick="openModal('Janah Belle Mangana','Coordinator','Organization','Coordinates team tasks.')">
+<img src="belle.jpg">
+<h3>Janah Belle Mangana</h3>
+</div>
+
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="projects">
+<div class="project">Student Portfolio</div>
+<div class="project">School Website</div>
+<div class="project">Task Tracker</div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<form>
+<input type="text" placeholder="Name">
+<input type="email" placeholder="Email">
+<textarea placeholder="Message"></textarea>
+<button>Send</button>
+</form>
+</section>
+
+<footer>
+© 2026 Creative Six
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">X</span>
+<h3 id="mName"></h3>
+<p id="mRole"></p>
+<p id="mSkills"></p>
+<p id="mDesc"></p>
+</div>
+</div>
+
+<script>
+function toggleMenu(){
+    let m=document.getElementById("menu");
+    m.style.display = (m.style.display==="flex") ? "none" : "flex";
+}
+
+function showMembers(){
+    toggleMenu();
+    let members=document.getElementById("members");
+    members.style.display="block";
+    members.scrollIntoView({behavior:"smooth"});
+}
+
+function openModal(name,role,skills,desc){
+    document.getElementById("modal").style.display="flex";
+    mName.innerText=name;
+    mRole.innerText="Role: "+role;
+    mSkills.innerText="Skills: "+skills;
+    mDesc.innerText=desc;
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+</script>
+
+</body>
+</html>
